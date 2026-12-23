@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>冒険の書が消える夜 — セーブデータ破損とエラー処理のラボ</title>
+<meta name="description" content="窓のあかり1つが1ビットの塔。電池切れ、衝撃、宇宙線で壊し、門番の判断で結末が変わるドット絵の実験室。">
+<meta property="og:title" content="冒険の書が消える夜">
+<meta property="og:description" content="データを壊したのは宇宙線。消したのは、門番。">
+<meta property="og:image" content="https://kumi0708.github.io/game-save-integrity-lab/docs/images/hero-ja.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%230d1140'/><path d='M3 6L8 1l5 5v10H3z' fill='%236a76a6'/><path d='M5 7h2v2H5zM9 7h2v2H9zM5 11h2v2H5z' fill='%23ffb545'/><path d='M9 11h2v2H9z' fill='%23ff4fd0'/></svg>">
+</head>
+<body class="castle title">
+<header>
+  <h1 data-t="title"></h1>
+  <nav id="tabs"><button data-mode="castle" data-t="tab1"></button><button data-mode="cell" data-t="tab2"></button><button data-mode="space" data-t="tab3"></button></nav>
+  <button id="book" class="plain"><span data-t="endings"></span> <b id="found"></b></button>
+  <button id="sound" class="plain" aria-pressed="true"></button>
+  <button id="lang" class="plain"></button>
+</header>
+<main>
+  <div id="view">
+    <canvas id="stage" role="img"></canvas>
+    <ol id="floors"></ol>
+    <div id="toast" role="status"></div>
+  </div>
+  <div id="cover">
+    <p class="logo" data-t="logo"></p>
+    <p class="lead" data-t="lead"></p>
+    <button id="start" class="btn gold big" data-t="start"></button>
+  </div>
+  <section id="side">
+    <div id="status" class="win only-castle"></div>
+    <div id="gauge" class="win only-cell only-space"></div>
+    <div class="win talk"><p id="say" aria-live="polite"></p></div>
+  </section>
+  <section id="deck">
+    <div class="win only-castle">
+      <fieldset><legend data-t="harm"></legend><div class="row"><button class="btn" id="ray" data-t="ray"></button><button class="btn" id="kick" data-t="kick"></button><label class="range"><span data-t="battery"></span><input id="volt" type="range" min="0" max="3" step="0.05" value="3"><output id="voltOut"></output></label></div></fieldset>
+      <fieldset><legend data-t="guard"></legend><div class="row seg" id="guards"><button class="btn" data-g="none"></button><button class="btn" data-g="sum"></button><button class="btn" data-g="ecc"></button></div></fieldset>
+      <fieldset class="act"><button class="btn gold big" id="load" data-t="load"></button><button class="btn" id="rewind" data-t="rewind"></button><button class="btn" id="save" data-t="save"></button></fieldset>
+    </div>
+    <div class="win only-cell">
+      <fieldset><legend data-t="cellV"></legend><label class="range wide"><input id="cellVolt" type="range" min="0.4" max="3" step="0.05" value="3"><output id="cellVoltOut"></output></label></fieldset>
+      <fieldset><legend data-t="cellQ"></legend><label class="range wide"><input id="cellQ" type="range" min="0.4" max="4" step="0.1" value="1.5"><output id="cellQOut"></output></label></fieldset>
+      <fieldset class="act"><button class="btn gold big" id="strike" data-t="strike"></button><button class="btn" id="write" data-t="write"></button></fieldset>
+    </div>
+    <div class="win only-space">
+      <fieldset><legend data-t="rad"></legend><div class="row seg" id="rads"><button class="btn" data-r="0.8"></button><button class="btn" data-r="3"></button></div></fieldset>
+      <fieldset><legend data-t="protect"></legend><div class="row seg" id="protect"><button class="btn" data-p="none"></button><button class="btn" data-p="ecc"></button><button class="btn" data-p="scrub"></button></div></fieldset>
+      <fieldset class="act"><button class="btn gold big" id="orbitReset" data-t="again"></button></fieldset>
+    </div>
+  </section>
+</main>
+<dialog id="album"><header><h2 data-t="albumTitle"></h2><button id="closeAlbum" class="btn" data-t="close"></button></header><p data-t="albumLead"></p><div id="cards"></div><p class="note" data-t="note"></p></dialog>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

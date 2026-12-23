@@ -1,0 +1,1 @@
+{"name":"game-save-integrity-lab","private":true,"type":"module","scripts":{"test":"node --test tests/*.test.mjs","images":"node scripts/diagrams.mjs && node scripts/screenshots.mjs"}}
